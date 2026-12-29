@@ -49,7 +49,7 @@ sudo apt install gcc make zip python3 openjdk-21-jdk-headless dalvik-exchange gc
 make            # Linux build and the demo APKs
 make windows    # build/picodroid.exe
 make web        # build/picodroid.wasm
-make test       # compare the output with a real JVM
+make test       # compare the output with a real JVM (Java 19 to 21)
 ```
 
 To add a demo, put `.java` files in `demo/name/` and run `make build/name.apk`.

@@ -8,6 +8,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      # Java 18 and older print some floats wrongly (JDK-4511638), so the comparison needs 19 or later.
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
       - run: sudo apt-get update && sudo apt-get install -y gcc make zip python3 openjdk-21-jdk-headless dalvik-exchange gcc-mingw-w64-x86-64 clang lld
       - run: make all test windows web
       - uses: actions/upload-artifact@v4

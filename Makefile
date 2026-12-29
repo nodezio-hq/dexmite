@@ -1,4 +1,4 @@
-# needs: gcc, JDK 8-21, dalvik-exchange (dx), python3, zip; mingw-w64 for Windows; clang and lld for the web; node for the tests
+# needs: gcc, JDK 8-21, dalvik-exchange (dx), python3, zip; clang and lld for Windows and the web; the mingw-w64 headers and libraries for Windows; node for the tests
 DX      ?= dalvik-exchange
 CFLAGS  ?= -Os -std=gnu11 -Wall -Wextra -fwrapv -fno-strict-aliasing -ffunction-sections -fdata-sections -Wl,--gc-sections -s
 JAVAC    = javac -nowarn -Xlint:none -encoding UTF-8 -source 8 -target 8 -g:none
@@ -18,7 +18,8 @@ $(B)/boot_dex.h: $(B)/boot.dex
 $(B)/dexmite: src/dexmite.c $(B)/boot_dex.h
 	$(CC) $(CFLAGS) -I$(B) $< -o $@ -lm
 $(B)/dexmite.exe: src/dexmite.c $(B)/boot_dex.h
-	x86_64-w64-mingw32-gcc $(CFLAGS) -I$(B) $< -o $@ -static -mwindows -Wl,--stack,16777216 -lgdi32 -lshell32
+	clang --target=x86_64-w64-mingw32 -fuse-ld=lld $(CFLAGS) -I$(B) $< -o $@ -static -mwindows \
+	  -Wl,--stack,16777216 -Wl,--no-insert-timestamp -lgdi32 -lshell32
 $(B)/dexmite.wasm: web/web.c web/libc/libc.h src/dexmite.c $(B)/boot_dex.h
 	clang --target=wasm32 -Os -std=gnu11 -Wall -Wextra -fwrapv -fno-strict-aliasing -fno-builtin -mbulk-memory -nostdlib -Iweb/libc -I$(B) $< -o $@ \
 	  -Wl,--no-entry -Wl,--strip-all -Wl,-z,stack-size=4194304 -Wl,--stack-first

@@ -27,7 +27,6 @@ int fflush(FILE *);
 int fprintf(FILE *, const char *, ...);
 int sprintf(char *, const char *, ...);
 int snprintf(char *, size_t, const char *, ...);
-int sscanf(const char *, const char *, ...);
 void *malloc(size_t);
 void *calloc(size_t, size_t);
 void *realloc(void *, size_t);

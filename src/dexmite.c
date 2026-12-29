@@ -1815,8 +1815,9 @@ static void n_bits1(u32 *a) { ret = a[0]; }
   static void n_##n(u32 *a) { retd(f(GD(a))); }
 M1(sin, sin)
 M1(cos, cos)
-M1(tan, tan) M1(asin, asin) M1(acos, acos) M1(atan, atan) M1(sqrt, sqrt) M1(exp, exp) M1(log, log)
-    M1(log10, log10) M1(floor, floor) M1(ceil, ceil) static void n_pow(u32 *a) {
+M1(tan, tan)
+M1(asin, asin) M1(acos, acos) M1(atan, atan) M1(sqrt, sqrt) M1(exp, exp) M1(log, log) M1(log10, log10)
+    M1(floor, floor) M1(ceil, ceil) static void n_pow(u32 *a) {
   retd(pow(GD(a), GD(a + 2)));
 }
 static void n_atan2(u32 *a) { retd(atan2(GD(a), GD(a + 2))); }
@@ -2107,8 +2108,10 @@ int main(int argc, char **argv) {
 #endif
   if (hasui && headless)
     for (int i = 1; i + 1 < argc; i++) { /* scripted UI, in argument order */
-      int x, y;
-      if (!strcmp(argv[i], "--tap") && sscanf(argv[++i], "%d,%d", &x, &y) == 2) {
+      if (!strcmp(argv[i], "--tap")) {
+        const char *comma = strchr(argv[++i], ',');
+        if (!comma) die("--tap needs x,y but got", argv[i]);
+        int x = atoi(argv[i]), y = atoi(comma + 1);
         touch(0, x, y);
         touch(1, x, y);
         tick();

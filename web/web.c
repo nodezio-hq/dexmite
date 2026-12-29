@@ -197,11 +197,6 @@ int fprintf(FILE *h, const char *f, ...) {
   va_end(a);
   return fputs(b, h);
 }
-int sscanf(const char *s, const char *f, ...) {
-  (void)s;
-  (void)f;
-  return 0;
-} /* command line only */
 
 /* ---------- files: the page hands over one APK in memory ---------- */
 FILE libc_files[3] = {{0, 0}, {1, 0}, {2, 0}};

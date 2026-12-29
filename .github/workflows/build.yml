@@ -34,11 +34,12 @@ jobs:
             build/dexmite.exe
             build/dexmite.wasm
             build/*.apk
+            build/boot_dex.h
             build/t/t.dex
             build/t/jvm.txt
 
   windows:
-    name: Test the Windows build
+    name: Build and test on Windows
     needs: linux
     runs-on: windows-2025
     timeout-minutes: 10
@@ -48,10 +49,27 @@ jobs:
         with:
           name: dexmite
           path: build
+      # The release program is built here: this toolchain uses the C runtime that comes with
+      # Windows 10 and later, so the file is about a quarter smaller than the Linux cross-build.
+      - name: Build
+        shell: bash
+        run: |
+          mkdir -p release
+          clang --target=x86_64-w64-mingw32 -fuse-ld=lld -Os -std=gnu11 -Wall -Wextra -Werror -fwrapv -fno-strict-aliasing \
+            -ffunction-sections -fdata-sections -Wl,--gc-sections -s -Ibuild src/dexmite.c -o release/dexmite.exe \
+            -static -mwindows -Wl,--stack,16777216 -Wl,--no-insert-timestamp -lgdi32 -lshell32
+          stat -c '%s bytes %n' release/dexmite.exe | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: python test/ui.py release/dexmite.exe build
       - run: python test/ui.py build/dexmite.exe build
       - name: Compare with the JVM
         shell: bash
-        run: timeout 60 build/dexmite.exe build/t/t.dex --stats | tr -d '\r' | diff - build/t/jvm.txt
+        run: timeout 60 release/dexmite.exe build/t/t.dex --stats | tr -d '\r' | diff - build/t/jvm.txt
+      - name: Check the sizes we promise
+        run: python test/claims.py release/dexmite.exe build/dexmite.wasm
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dexmite-windows
+          path: release/dexmite.exe
 
   release:
     name: Draft the release
@@ -67,13 +85,17 @@ jobs:
         with:
           name: dexmite
           path: build
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dexmite-windows
+          path: release
       - name: Pack and draft
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           grep -q "#define VERSION \"${GITHUB_REF_NAME#v}\"" src/dexmite.c
           mkdir -p out/dexmite
-          cp build/dexmite.exe build/*.apk README.md LICENSE out/dexmite/
+          cp release/dexmite.exe build/*.apk README.md LICENSE out/dexmite/
           cd out
           zip -r "dexmite-$GITHUB_REF_NAME-windows-x64.zip" dexmite
           sha256sum *.zip > SHA256SUMS

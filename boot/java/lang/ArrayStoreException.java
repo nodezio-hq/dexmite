@@ -1,2 +1,5 @@
 package java.lang;
-public class ArrayStoreException extends RuntimeException { public ArrayStoreException() {} public ArrayStoreException(String m) { super(m); } }
+public class ArrayStoreException extends RuntimeException {
+  public ArrayStoreException() {}
+  public ArrayStoreException(String m) { super(m); }
+}

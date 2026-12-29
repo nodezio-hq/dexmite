@@ -1,4 +1,4 @@
-"""Turns src/font8x8_basic.h into a web font: python web/makefont.py src/font8x8_basic.h site/pico.woff (needs fonttools)"""
+"""Turns src/font8x8_basic.h into a web font: python web/makefont.py src/font8x8_basic.h site/dexmite.woff (needs fonttools)"""
 import re, sys
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
@@ -18,5 +18,5 @@ for code in range(32, 127):
     n = 'g%d' % code; names.append(n); glyphs[n] = pen.glyph(); cmap[code] = n
 f = FontBuilder(8 * P, isTTF=True); f.setupGlyphOrder(names); f.setupCharacterMap(cmap); f.setupGlyf(glyphs)
 f.setupHorizontalMetrics({n: (8 * P, getattr(glyphs[n], 'xMin', 0) or 0) for n in names}); f.setupHorizontalHeader(ascent=7 * P, descent=-P)
-f.setupNameTable({'familyName': 'Pico', 'styleName': 'Regular'}); f.setupOS2(sTypoAscender=7 * P, sTypoDescender=-P, usWinAscent=7 * P, usWinDescent=P); f.setupPost()
+f.setupNameTable({'familyName': 'Dexmite', 'styleName': 'Regular'}); f.setupOS2(sTypoAscender=7 * P, sTypoDescender=-P, usWinAscent=7 * P, usWinDescent=P); f.setupPost()
 f.font.flavor = 'woff'; f.save(sys.argv[2])

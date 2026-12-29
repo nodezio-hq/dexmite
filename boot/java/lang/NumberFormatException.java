@@ -1,2 +1,5 @@
 package java.lang;
-public class NumberFormatException extends IllegalArgumentException { public NumberFormatException() {} public NumberFormatException(String m) { super(m); } }
+public class NumberFormatException extends IllegalArgumentException {
+  public NumberFormatException() {}
+  public NumberFormatException(String m) { super(m); }
+}

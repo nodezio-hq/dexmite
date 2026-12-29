@@ -1,4 +1,4 @@
-/* Runs Picodroid (WebAssembly) in a page. Every app gets its own instance, so nothing leaks between apps. */
+/* Runs Dexmite (WebAssembly) in a page. Every app gets its own instance, so nothing leaks between apps. */
 (root => {
   const enc = new TextEncoder(), dec = new TextDecoder();
   let compiled;
@@ -38,5 +38,5 @@
       },
     };
   }
-  root.Picodroid = { boot };
+  root.Dexmite = { boot };
 })(globalThis);

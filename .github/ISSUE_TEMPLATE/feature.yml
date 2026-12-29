@@ -1,0 +1,10 @@
+name: Something is missing
+description: An Android class, method or feature your app needs
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: { label: What is missing, description: "Name the class and method, and paste the error if there is one." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Which app needs it, description: "A link to an open-source app, or a few lines of Java." }
+    validations: { required: true }

@@ -5,7 +5,8 @@ public final class Array {
   /** The DEX compiler emits this call for every new T[a][b]. */
   public static Object newInstance(Class<?> c, int[] dims) { return build(c, dims, 0); }
   private static Object build(Class<?> c, int[] dims, int at) {
-    if (at == dims.length - 1) return make(c, dims[at]);
+    if (at == dims.length - 1)
+      return make(c, dims[at]);
     Class<?> k = c;
     for (int i = at + 1; i < dims.length; i++) k = make(k, 0).getClass();
     Object[] a = (Object[]) make(k, dims[at]);

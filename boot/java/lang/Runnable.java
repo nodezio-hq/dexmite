@@ -1,2 +1,4 @@
 package java.lang;
-public interface Runnable { void run(); }
+public interface Runnable {
+  void run();
+}

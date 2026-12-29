@@ -1,0 +1,14 @@
+BasedOnStyle: LLVM
+IndentWidth: 2
+ColumnLimit: 110
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true
+AllowShortCaseLabelsOnASingleLine: true
+SortIncludes: Never
+---
+Language: Java
+BasedOnStyle: Google
+ColumnLimit: 110
+IndentWidth: 2
+AllowShortFunctionsOnASingleLine: All

@@ -1,2 +1,5 @@
 package java.lang;
-public class UnsupportedOperationException extends RuntimeException { public UnsupportedOperationException() {} public UnsupportedOperationException(String m) { super(m); } }
+public class UnsupportedOperationException extends RuntimeException {
+  public UnsupportedOperationException() {}
+  public UnsupportedOperationException(String m) { super(m); }
+}

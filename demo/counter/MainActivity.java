@@ -1,10 +1,15 @@
 package counter;
-import android.app.Activity; import android.graphics.Color; import android.os.*; import android.view.*; import android.widget.*;
+import android.app.Activity;
+import android.graphics.Color;
+import android.os.*;
+import android.view.*;
+import android.widget.*;
 
 public class MainActivity extends Activity {
   private int count;
 
-  @Override protected void onCreate(Bundle b) {
+  @Override
+  protected void onCreate(Bundle b) {
     super.onCreate(b);
     LinearLayout root = new LinearLayout(this);
     root.setOrientation(LinearLayout.VERTICAL);
@@ -13,7 +18,7 @@ public class MainActivity extends Activity {
     root.setBackgroundColor(Color.parseColor("#101418"));
 
     TextView title = new TextView(this);
-    title.setText("Halo dari\nPicodroid!");
+    title.setText("Hello from\nDexmite!");
     title.setTextSize(24);
     title.setTextColor(Color.parseColor("#3DDC84"));
     title.setGravity(Gravity.CENTER);
@@ -29,12 +34,17 @@ public class MainActivity extends Activity {
 
     LinearLayout row = new LinearLayout(this);
     row.addView(button("-1", "#37474F", new View.OnClickListener() {
-      @Override public void onClick(View v) { number.setText(String.valueOf(--count)); }
+      @Override
+      public void onClick(View v) {
+        number.setText(String.valueOf(--count));
+      }
     }));
     row.addView(button("+1", "#1B8A4B", new View.OnClickListener() {
-      @Override public void onClick(View v) {
+      @Override
+      public void onClick(View v) {
         number.setText(String.valueOf(++count));
-        if (count % 5 == 0) Toast.makeText(MainActivity.this, "Mantap, " + count + "!", Toast.LENGTH_SHORT).show();
+        if (count % 5 == 0)
+          Toast.makeText(MainActivity.this, "Nice, " + count + "!", Toast.LENGTH_SHORT).show();
       }
     }));
     root.addView(row);

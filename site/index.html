@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Picodroid</title>
+<title>Dexmite</title>
 <meta name="description" content="A tiny Android app runner written from scratch: one C file, 196 KB on Windows, 97 KB in your browser. Play a real APK on the page.">
 <meta name="theme-color" content="#3ddc84">
-<meta property="og:title" content="Picodroid: run small Android apps in 196 KB">
+<meta property="og:title" content="Dexmite: run small Android apps in 196 KB">
 <meta property="og:description" content="A tiny Android app runner written from scratch. Play a real APK right on the page.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://picodroid.nodezio.com/">
-<meta property="og:image" content="https://picodroid.nodezio.com/cover.png">
+<meta property="og:url" content="https://dexmite.nodezio.com/">
+<meta property="og:image" content="https://dexmite.nodezio.com/cover.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://picodroid.nodezio.com/">
+<link rel="canonical" href="https://dexmite.nodezio.com/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="pico.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="dexmite.woff" as="font" type="font/woff" crossorigin>
 <style>
-@font-face{font-family:Pico;src:url(pico.woff) format("woff");font-display:swap}
-:root{color-scheme:light;--g:#3ddc84;--ink:#101418;--red:#ff5a4f;--pale:#d9f8e6}
+@font-face{font-family:Dexmite;src:url(dexmite.woff) format("woff");font-display:swap}
+:root{color-scheme:light;--g:#3ddc84;--ink:#101418;--red:#ff5a4f;--blue:#3fa7ff;--shade:#1a8f50;--mute:#b9c4cd}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--g);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
-h1,h2,.px{font-family:Pico,ui-monospace,monospace;font-weight:400;line-height:1.25;margin:0;text-wrap:balance}
+h1,h2,.px{font-family:Dexmite,ui-monospace,monospace;font-weight:400;line-height:1.25;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,4.1vw,56px)}
 h2{font-size:clamp(24px,2.7vw,36px)}
 h3{font-size:19px;margin:0 0 4px}
@@ -36,32 +36,32 @@ nav .px{font-size:18px;margin-right:auto}nav svg{width:34px}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,96px);align-items:center}
 .lead{font-size:clamp(18px,1.6vw,21px);margin:24px 0 28px;max-width:34em}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
-.btn:hover{background:#26303a}.btn.alt{background:none;color:var(--ink)}.btn.alt:hover{background:#10141818}
+.btn:hover{background:color-mix(in srgb,var(--ink),#fff 12%)}.btn.alt{background:none;color:var(--ink)}.btn.alt:hover{background:color-mix(in srgb,var(--ink),transparent 90%)}
 .row{display:flex;flex-wrap:wrap;gap:12px}.small{font-size:15px;margin-top:16px}
 .stage{display:grid;justify-items:center;gap:14px;--h:max(420px,min(640px,calc(100svh - 236px)))}
-.phone{position:relative;margin-bottom:26px;background:#1c232a;padding:12px;border-radius:34px;box-shadow:0 0 0 2px #0a0d10,18px 22px 0 #1f9a59}
+.phone{position:relative;margin-bottom:26px;background:color-mix(in srgb,var(--ink),#fff 8%);padding:12px;border-radius:34px;box-shadow:0 0 0 2px #101418,18px 22px 0 var(--shade)}
 canvas{display:block;height:var(--h);aspect-ratio:9/16;border-radius:22px;background:#101418;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
-.over .phone{box-shadow:0 0 0 6px #fff,18px 22px 0 #1f9a59}
+.over .phone{box-shadow:0 0 0 6px #fff,18px 22px 0 var(--shade)}
 .msg{position:absolute;inset:12px;border-radius:22px;background:#101418;color:#fff;display:grid;place-content:center;padding:24px;text-align:center;gap:12px;overflow-wrap:anywhere}.msg[hidden]{display:none}
 .apps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.apps button,.apps label{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center}
-.apps button:hover,.apps label:hover{background:#10141818}.apps [aria-pressed=true]{background:var(--ink)!important;color:#fff}
+.apps button,.apps label{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center}
+.apps button:hover,.apps label:hover{background:color-mix(in srgb,var(--ink),transparent 90%)}.apps [aria-pressed=true]{background:var(--ink)!important;color:#fff}
 .apps input{position:absolute;opacity:0;width:1px;height:1px}.apps label:focus-within{outline:3px solid var(--ink);outline-offset:3px}
 #stat{font-size:15px;min-height:1.55em;font-variant-numeric:tabular-nums;text-align:center}
-.dark{background:var(--ink);color:#e9eef2}.dark p{color:#b9c4cd}.white{background:#fff}
+.dark{background:var(--ink);color:#fff}.dark p{color:var(--mute)}.white{background:#fff}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px);align-items:center}
 .two p+p{margin-top:16px}h2+p{margin-top:20px}
 .floppy{width:100%;max-width:480px;justify-self:center;display:block}
-.bar{display:flex;margin:28px 0 0;color:var(--ink);font-weight:600;border-radius:10px;overflow:hidden}.bar div{padding:14px 16px;line-height:1.3}.bar span{display:block;font-weight:400;font-size:15px}
+.bar{display:flex;margin:28px 0 0;color:var(--ink);font-weight:600;border-radius:12px;overflow:hidden}.bar div{padding:14px 16px;line-height:1.3}.bar span{display:block;font-weight:400;font-size:15px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:44px 0 0;padding:0;list-style:none;gap:0}
 .steps li{padding:0 24px 0 0}.steps svg{display:block;width:100%;height:120px;margin-bottom:20px}
-pre{margin:0;background:var(--ink);color:#e9eef2;border-radius:14px;padding:22px;overflow-x:auto;font:15px/1.6 ui-monospace,"Cascadia Code",Consolas,monospace;tab-size:2}
-pre b{color:var(--g);font-weight:400}pre i{color:#ffd93d;font-style:normal}
-.lists ul{list-style:none;margin:20px 0 0;padding:0}.lists li{padding:11px 0 11px 34px;border-top:2px solid #10141822;position:relative}
-.lists li::before{content:"";position:absolute;left:4px;top:18px;width:14px;height:14px;border-radius:4px;background:#1b8a4b}.lists .no li::before{background:none;box-shadow:inset 0 0 0 3px var(--red)}
+pre{margin:0;background:var(--ink);color:#fff;border-radius:12px;padding:22px;overflow-x:auto;font:15px/1.6 ui-monospace,Consolas,monospace;tab-size:2}
+pre b{color:var(--g);font-weight:400}pre i{color:var(--mute);font-style:normal}
+.lists ul{list-style:none;margin:20px 0 0;padding:0}.lists li{padding:11px 0 11px 34px;border-top:2px solid color-mix(in srgb,var(--ink),transparent 86%);position:relative}
+.lists li::before{content:"";position:absolute;left:4px;top:18px;width:14px;height:14px;border-radius:4px;background:var(--shade)}.lists .no li::before{background:none;box-shadow:inset 0 0 0 3px var(--red)}
 .lists h2{font-size:clamp(20px,2vw,26px)}.two.top{align-items:start}
-.note{margin-top:40px;background:var(--red);padding:18px 22px;border-radius:14px;max-width:none}
-footer{padding:28px max(5vw,16px);background:var(--ink);color:#b9c4cd;border-top:2px solid #26303a}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px}footer span{margin-right:auto}footer a{display:inline-flex;align-items:center;min-height:44px}
+.note{margin-top:40px;background:var(--red);padding:18px 22px;border-radius:12px;max-width:none}
+footer{padding:28px max(5vw,16px);background:var(--ink);color:var(--mute);border-top:2px solid color-mix(in srgb,var(--ink),#fff 12%)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px}footer span{margin-right:auto}footer a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:860px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.hero{padding-bottom:56px}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 0}.stage{--h:min(600px,calc((100vw - 74px)*16/9))}}
 @media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:0}nav a.hide{display:none}.btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -69,15 +69,15 @@ footer{padding:28px max(5vw,16px);background:var(--ink);color:#b9c4cd;border-top
 </head>
 <body>
 <nav><div>
-  <a class="px" href="#top"><svg viewBox="0 0 100 80" aria-hidden="true"><rect width="100" height="80" rx="24" fill="#101418"/><circle cx="29" cy="33" r="8" fill="#3ddc84"/><circle cx="71" cy="33" r="8" fill="#3ddc84"/></svg>Picodroid</a>
-  <a class="hide" href="#how">How it works</a><a class="hide" href="#limits">What runs</a><a href="https://github.com/nodezio-hq/picodroid">GitHub</a>
+  <a class="px" href="#top"><svg viewBox="0 0 100 80" aria-hidden="true"><rect width="100" height="80" rx="24" fill="#101418"/><circle cx="29" cy="33" r="8" fill="#3ddc84"/><circle cx="71" cy="33" r="8" fill="#3ddc84"/></svg>Dexmite</a>
+  <a class="hide" href="#how">How it works</a><a class="hide" href="#limits">What runs</a><a href="https://github.com/nodezio-hq/dexmite">GitHub</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="in">
   <div>
     <h1>Run small Android apps in 196 KB.</h1>
-    <p class="lead">Picodroid is an Android app runner written from scratch in one C file. The phone on this page is Picodroid itself, running a real APK in your browser.</p>
-    <div class="row"><a class="btn" href="https://github.com/nodezio-hq/picodroid/releases/latest">Download for Windows</a><a class="btn alt" href="https://github.com/nodezio-hq/picodroid">Read the source</a></div>
+    <p class="lead">Dexmite is an Android app runner written from scratch in one C file. The phone on this page is Dexmite itself, running a real APK in your browser.</p>
+    <div class="row"><a class="btn" href="https://github.com/nodezio-hq/dexmite/releases/latest">Download for Windows</a><a class="btn alt" href="https://github.com/nodezio-hq/dexmite">Read the source</a></div>
     <p class="small">Experimental. It runs small apps today, not apps from the Play Store.</p>
   </div>
   <div class="stage" id="stage">
@@ -91,11 +91,11 @@ footer{padding:28px max(5vw,16px);background:var(--ink);color:#b9c4cd;border-top
 
 <main>
 <section class="band dark"><div class="in two">
-  <svg class="floppy" viewBox="0 0 400 420" role="img" aria-label="A 1.44 MB floppy disk holding seven copies of Picodroid">
-    <path d="M18 34h340l36 36v340H18z" fill="#0a0d10"/><path d="M6 20h340l36 36v340H6z" fill="#3fa7ff"/><path d="M6 20h340l36 36v14l-36-36H6z" fill="#7cc4ff"/>
-    <path d="M86 20h210v112H86z" fill="#cfd8df"/><path d="M86 118h210v14H86z" fill="#a5b1bb"/><path d="M232 34h38v76h-38z" fill="#2a7fca"/>
+  <svg class="floppy" viewBox="0 0 400 420" role="img" aria-label="A 1.44 MB floppy disk holding seven copies of Dexmite">
+    <path d="M6 20h340l36 36v340H6z" fill="#3fa7ff"/><path d="M6 20h340l36 36v14l-36-36H6z" fill="#fff"/>
+    <path d="M86 20h210v112H86z" fill="#b9c4cd"/><path d="M86 118h210v14H86z" fill="#101418"/><path d="M232 34h38v76h-38z" fill="#101418"/>
     <path d="M40 168h308v228H40z" fill="#fff"/><path d="M40 168h308v30H40z" fill="#ff5a4f"/>
-    <text x="54" y="189" font-family="Pico,monospace" font-size="14" fill="#fff">1.44 MB floppy</text>
+    <text x="54" y="189" font-family="Dexmite,monospace" font-size="14" fill="#fff">1.44 MB floppy</text>
     <g id="copies"></g>
   </svg>
   <div>
@@ -108,20 +108,20 @@ footer{padding:28px max(5vw,16px);background:var(--ink);color:#b9c4cd;border-top
 
 <section class="band white" id="how"><div class="in">
   <h2>No emulated phone. Just the app.</h2>
-  <p>A normal Android emulator starts a whole device, kernel included. Picodroid reads the app and runs its code directly.</p>
+  <p>A normal Android emulator starts a whole device, kernel included. Dexmite reads the app and runs its code directly.</p>
   <ol class="steps" id="steps">
     <li><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M0 60h240" stroke="#101418" stroke-width="4"/><path d="M62 14h72l24 24v74H62z" fill="#101418"/><path d="M134 14l24 24h-24z" fill="#3ddc84"/><path d="M84 44h10v10H84zm10 10h10v10H94zM84 64h10v10H84zm10 10h10v10H94zM84 84h10v10H84z" fill="#fff"/></svg><h3>Open the APK</h3><p>An APK is a zip file. A small built-in unzipper pulls out the code.</p></li>
-    <li><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M0 60h240" stroke="#101418" stroke-width="4"/><g fill="#101418"><rect x="52" y="12" width="130" height="28" rx="6"/><rect x="52" y="46" width="130" height="28" rx="6"/><rect x="52" y="80" width="130" height="28" rx="6"/></g><g fill="#3ddc84"><rect x="62" y="21" width="60" height="10"/><rect x="62" y="55" width="92" height="10"/><rect x="62" y="89" width="42" height="10"/></g></svg><h3>Load the classes</h3><p>It finds the first activity and links it to Picodroid’s own framework.</p></li>
+    <li><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M0 60h240" stroke="#101418" stroke-width="4"/><g fill="#101418"><rect x="52" y="12" width="130" height="28" rx="6"/><rect x="52" y="46" width="130" height="28" rx="6"/><rect x="52" y="80" width="130" height="28" rx="6"/></g><g fill="#3ddc84"><rect x="62" y="21" width="60" height="10"/><rect x="62" y="55" width="92" height="10"/><rect x="62" y="89" width="42" height="10"/></g></svg><h3>Load the classes</h3><p>It finds the first activity and links it to Dexmite’s own framework.</p></li>
     <li><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M0 60h240" stroke="#101418" stroke-width="4"/><circle cx="117" cy="60" r="50" fill="#101418"/><path d="M117 26a34 34 0 1 1-34 34" fill="none" stroke="#3ddc84" stroke-width="10"/><path d="M66 62h34L83 40z" fill="#3ddc84"/></svg><h3>Run the bytecode</h3><p>An interpreter runs one instruction at a time. A garbage collector cleans up.</p></li>
     <li><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M0 60h90" stroke="#101418" stroke-width="4"/><rect x="82" y="4" width="70" height="112" rx="12" fill="#101418"/><g fill="#3ddc84"><rect x="92" y="18" width="22" height="10"/><rect x="118" y="18" width="22" height="10"/><rect x="92" y="32" width="22" height="10"/></g><circle cx="124" cy="66" r="6" fill="#fff"/><rect x="100" y="94" width="30" height="7" rx="3" fill="#ff5a4f"/></svg><h3>Draw the screen</h3><p>Boxes, circles and text are painted straight to pixels. No graphics card needed.</p></li>
   </ol>
 </div></section>
 
-<section class="band" style="background:var(--pale)"><div class="in two">
+<section class="band" style="background:var(--blue)"><div class="in two">
   <div>
     <h2>Ordinary Android code.</h2>
     <p>This is the button from the Counter demo. It uses the same classes and calls you would write for a phone: <code>Activity</code>, <code>Button</code>, <code>Toast</code>.</p>
-    <p>The engine is checked against real Java. One test program covers maths, exceptions, collections and memory, and its output has to match line for line.</p>
+    <p>A test program covers maths, exceptions, collections and memory. Its output has to match real Java line for line.</p>
     <p><a href="#top" id="try">Run Counter in the phone</a></p>
   </div>
   <pre><code>row.addView(button(<i>"+1"</i>, <i>"#1B8A4B"</i>,
@@ -131,7 +131,7 @@ footer{padding:28px max(5vw,16px);background:var(--ink);color:#b9c4cd;border-top
         String.valueOf(++count));
       <b>if</b> (count % 5 == 0)
         Toast.makeText(MainActivity.<b>this</b>,
-          <i>"Mantap, "</i> + count + <i>"!"</i>,
+          <i>"Nice, "</i> + count + <i>"!"</i>,
           Toast.LENGTH_SHORT).show();
     }
   }));</code></pre>
@@ -146,28 +146,28 @@ footer{padding:28px max(5vw,16px);background:var(--ink);color:#b9c4cd;border-top
 </div></section>
 
 <section class="band"><div class="in two">
-  <div><h2>Try it on your PC.</h2><p>Unzip it, open <code>picodroid.exe</code>, then drag an APK onto the window. Three demo apps are included.</p><p>Needs 64-bit Windows.</p></div>
-  <div class="row"><a class="btn" href="https://github.com/nodezio-hq/picodroid/releases/latest">Download for Windows</a><a class="btn alt" href="https://github.com/nodezio-hq/picodroid">Read the source</a></div>
+  <div><h2>Try it on your PC.</h2><p>Unzip it, open <code>dexmite.exe</code>, then drag an APK onto the window. Three demo apps are included.</p><p>Needs 64-bit Windows.</p></div>
+  <div class="row"><a class="btn" href="https://github.com/nodezio-hq/dexmite/releases/latest">Download for Windows</a><a class="btn alt" href="https://github.com/nodezio-hq/dexmite">Read the source</a></div>
 </div></section>
 </main>
-<footer><div class="in"><span>Made by <a href="https://nodezio.com">Nodezio</a>. Android is a trademark of Google LLC. Picodroid is not affiliated with Google.</span><a href="https://github.com/nodezio-hq/picodroid">GitHub</a></div></footer>
+<footer><div class="in"><span>Made by <a href="https://nodezio.com">Nodezio</a>. Android is a trademark of Google LLC. Dexmite is not affiliated with Google.</span><a href="https://github.com/nodezio-hq/dexmite">GitHub</a></div></footer>
 
-<script src="picodroid.js"></script>
+<script src="dexmite.js"></script>
 <script src="demos.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id), cv = $('screen'), ctx = cv.getContext('2d'), img = ctx.createImageData(360, 640);
 const bytes = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' did not load'); return r.arrayBuffer(); });
-const wasm = bytes('picodroid.wasm'), kb = n => (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB';
+const wasm = bytes('dexmite.wasm'), kb = n => (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB';
 let app, turn = 0, visible = true, shown = 0, size = 0;
 wasm.catch(() => {});
 
-function fail(e) { app = null; $('msg').hidden = false; $('msg').textContent = 'This app stopped: ' + String(e.message || e).replace(/^picodroid: /, '').slice(0, 300); $('stat').textContent = ''; }
+function fail(e) { app = null; $('msg').hidden = false; $('msg').textContent = 'This app stopped: ' + String(e.message || e).replace(/^dexmite: /, '').slice(0, 300); $('stat').textContent = ''; }
 async function open(source, name) {
   const mine = ++turn; app = null;
   for (const b of document.querySelectorAll('[data-app]')) b.setAttribute('aria-pressed', b.dataset.app === name);
   try {
-    const apk = await source, next = await Picodroid.boot(await wasm, apk);
+    const apk = await source, next = await Dexmite.boot(await wasm, apk);
     if (mine !== turn) return;
     if (!next.ui) throw new Error('it has no screen to show');
     size = apk.byteLength; shown = 0; app = next; app.draw(ctx, img); $('msg').hidden = true;
@@ -202,8 +202,8 @@ const seen = new IntersectionObserver(l => { visible = l[l.length - 1].isInterse
 
 /* Seven whole copies; the last strip is the space left over. */
 $('copies').innerHTML = Array.from({ length: 8 }, (_, i) => { const x = 54 + i % 4 * 72, y = 212 + (i >> 2) * 90;
-  return i < 7 ? `<rect x="${x}" y="${y}" width="64" height="78" rx="8" fill="#101418"/><rect x="${x + 14}" y="${y + 14}" width="36" height="29" rx="9" fill="#3ddc84"/><circle cx="${x + 24.5}" cy="${y + 26}" r="3" fill="#101418"/><circle cx="${x + 39.5}" cy="${y + 26}" r="3" fill="#101418"/><text x="${x + 32}" y="${y + 63}" text-anchor="middle" font-family="Pico,monospace" font-size="8" fill="#fff">196 KB</text>`
-    : `<rect x="${x + 1}" y="${y + 1}" width="62" height="76" rx="8" fill="none" stroke="#9aa4ad" stroke-width="2" stroke-dasharray="5 5"/><text x="${x + 32}" y="${y + 43}" text-anchor="middle" font-family="Pico,monospace" font-size="8" fill="#5d6871">spare</text>`; }).join('');
+  return i < 7 ? `<rect x="${x}" y="${y}" width="64" height="78" rx="8" fill="#101418"/><rect x="${x + 14}" y="${y + 14}" width="36" height="29" rx="9" fill="#3ddc84"/><circle cx="${x + 24.5}" cy="${y + 26}" r="3" fill="#101418"/><circle cx="${x + 39.5}" cy="${y + 26}" r="3" fill="#101418"/><text x="${x + 32}" y="${y + 63}" text-anchor="middle" font-family="Dexmite,monospace" font-size="8" fill="#fff">196 KB</text>`
+    : `<rect x="${x + 1}" y="${y + 1}" width="62" height="76" rx="8" fill="none" stroke="#101418" stroke-width="2" stroke-dasharray="5 5"/><text x="${x + 32}" y="${y + 43}" text-anchor="middle" font-family="Dexmite,monospace" font-size="8" fill="#101418">spare</text>`; }).join('');
 demo(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'counter' : 'bricks');
 requestAnimationFrame(frame);
 }

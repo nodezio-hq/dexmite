@@ -1,47 +1,37 @@
-# Picodroid
+# Dexmite
 
-[English](README.md) · [Coba di browser](https://picodroid.nodezio.com)
+[English](README.md) · [Mainkan di browser](https://dexmite.nodezio.com) · [Download untuk Windows](https://github.com/nodezio-hq/dexmite/releases/latest)
 
-Runner aplikasi Android super mini, ditulis dari nol: satu file C (VM) dan framework Android kecil dalam Java.
+**Menjalankan aplikasi Android kecil dalam 196 KB.** Ditulis dari nol: satu file C, ditambah framework Android mini dalam Java.
 
-## Jalankan
+![Dexmite menjalankan demo Bricks](docs/cover.png)
 
-Windows: buka `picodroid.exe`, lalu drag APK ke jendelanya. Atau lewat terminal:
+Dexmite tidak meniru satu HP utuh. Ia membuka APK, menjalankan bytecode-nya sendiri, lalu menggambar layarnya sendiri.
 
-    picodroid.exe counter.apk
+> **Masih eksperimental.** Aplikasi Play Store belum bisa jalan. Di Windows tidak ada sandbox, jadi buka hanya APK yang kamu percaya.
 
-Opsi untuk tes tanpa jendela: `--tap x,y`, `--wait ms`, `--shot hasil.ppm`, `--stats`.
-Di Linux baru ada mode tanpa jendela ini.
+## Cara pakai
 
-## Build (Ubuntu atau WSL)
+Ekstrak zip-nya, buka `dexmite.exe`, lalu drag APK ke jendelanya. Lewat terminal juga bisa:
 
-    sudo apt install gcc make zip python3 openjdk-21-jdk-headless dalvik-exchange gcc-mingw-w64-x86-64
-    make            # versi Linux dan APK demo
-    make windows    # build/picodroid.exe
-    make test       # bandingkan hasilnya dengan JVM asli
+```
+dexmite.exe bricks.apk
+```
 
-Demo baru: buat folder `demo/nama/` berisi file `.java`, lalu `make build/nama.apk`.
+Programnya belum ditandatangani, jadi Windows menampilkan peringatan saat pertama dibuka.
 
-## Isi
+## Yang sudah dan belum bisa
 
-| Bagian | Isi |
+| Sudah | Belum |
 |---|---|
-| `src/picodroid.c` | pembaca APK (zip dan inflate), loader DEX, interpreter Dalvik, garbage collector, renderer, jendela Win32 |
-| `boot/` | `java.lang`, `java.util`, dan `android.*` versi mini, ditanam ke dalam program |
-| `web/`, `site/` | versi WebAssembly dan halaman picodroid.nodezio.com |
-| `demo/` | aplikasi hitungan, game ular, dan Bricks |
-| `test/` | tes yang keluarannya harus sama persis dengan JVM |
+| Aplikasi Java satu layar yang tampilannya dibuat lewat kode | Aplikasi Play Store, AndroidX, Compose |
+| Teks, tombol, toast, layout bertingkat | Layout XML, resource, `AndroidManifest.xml` |
+| View buatan sendiri dengan `Canvas` | Gambar, suara, jaringan, penyimpanan |
+| Tap, geser, dan timer `Handler` | Input teks, scroll, pindah activity |
+| Teks ASCII | Huruf lain, thread, library native (`.so`), lambda |
 
-## Belum ada
+Cara build, struktur kode, dan panduan kontribusi ada di [README bahasa Inggris](README.md).
 
-- `AndroidManifest.xml`, `resources.arsc`, dan layout XML (`R.layout`). Activity pertama yang ketemu langsung dijalankan.
-- AndroidX, Compose, WebView, library native (`.so`), gambar, suara, jaringan, thread, penyimpanan
-- Input teks, scroll, dan pindah antar-Activity
-- `invoke-custom` / `invoke-polymorphic`
-- Font selain ASCII
+## Lisensi
 
-Jadi aplikasi dari Play Store belum bisa jalan.
-
-**Keamanan:** bytecode tidak diverifikasi dan tidak ada sandbox. Jangan jalankan APK yang tidak kamu percaya.
-
-Font: `font8x8` oleh Daniel Hepper, domain publik.
+[MIT](LICENSE). Font: [font8x8](https://github.com/dhepper/font8x8) oleh Daniel Hepper, domain publik. Android adalah merek dagang Google LLC. Dexmite tidak berafiliasi dengan Google.

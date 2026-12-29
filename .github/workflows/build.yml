@@ -1,0 +1,19 @@
+name: build
+on:
+  push: { branches: [main], tags: ['v*'] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gcc make zip python3 openjdk-21-jdk-headless dalvik-exchange gcc-mingw-w64-x86-64 clang lld
+      - run: make all test windows web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: picodroid
+          path: |
+            build/picodroid.exe
+            build/picodroid.wasm
+            build/*.apk

@@ -3,11 +3,13 @@
 Dexmite has two halves: an engine in C, and a small Android framework in Java that is compiled to DEX and stored inside the program.
 
 ```
-app (APK)
-  │ calls
-android.app → android.widget → android.view → android.graphics, android.os
-  │ only through dexmite.Host
-src/dexmite.c: interpreter, memory, files, renderer, window
+src/dexmite.c             interpreter, memory, files, window
+  │ starts the app, passes on time and touches
+dexmite.Host
+  │
+app (APK) → android.app → android.widget → android.view → android.graphics, android.os
+  │ draws
+dexmite.Screen            native methods, back in src/dexmite.c
 ```
 
 ## Rules
@@ -15,9 +17,11 @@ src/dexmite.c: interpreter, memory, files, renderer, window
 `test/architecture.py` fails the build when one of these breaks.
 
 1. Apps use `android.*` and `java.*` only.
-2. Android packages depend on each other in the direction of the arrows, never back.
-3. Android classes reach C only through `dexmite.Host`. In `java.*`, a class may have its own native methods.
-4. Every native method in Java has an entry in `natives[]`, and the other way round.
+2. Packages depend on each other in the direction of the arrows, and never in a circle.
+3. Android classes draw through `dexmite.Screen`. Only `java.*` and `dexmite.Screen` have native methods.
+4. Nothing below `dexmite.Host` may use it.
+5. Every native method in Java has an entry in `natives[]`, and the other way round.
+6. Every class belongs to a layer, and no `catch` block hides an error.
 
 ## The engine, in file order
 
@@ -32,7 +36,7 @@ src/dexmite.c: interpreter, memory, files, renderer, window
 | app lifecycle | Finds the first activity, starts it, passes on touches and timer ticks |
 | window | The Win32 window, or a script of taps and screenshots without one |
 
-`web/web.c` includes the same file, adds the few C library functions it needs, and exports it to JavaScript. `site/dexmite.js` is the only JavaScript an embedding page needs.
+`web/web.c` includes the same file, adds the few C library functions it needs, and exports it to JavaScript. To embed it, a page needs `site/dexmite.js` and `site/dexmite.wasm`.
 
 ## One frame
 

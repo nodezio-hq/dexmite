@@ -16,7 +16,7 @@ public class Activity extends android.content.Context {
   }
   public void setContentView(View v) {
     root = v;
-    dexmite.Host.relayout = true;
+    dexmite.Screen.relayout = true;
   }
   public void setContentView(View v, ViewGroup.LayoutParams p) {
     v.setLayoutParams(p);

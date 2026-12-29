@@ -2,7 +2,7 @@
 
 ## What to expect
 
-Dexmite does not verify bytecode, and the Windows program has no sandbox. **A malicious APK can take over the Windows account that opens it.** Only open apps you trust. This is a known limit, not a vulnerability.
+Dexmite does not verify bytecode, and the Windows program has no sandbox. **A malicious APK can take over the Windows account that opens it.** Only open apps you trust. This is a known limit, so please do not report it as a vulnerability.
 
 In the browser, an app runs inside WebAssembly and can only draw pixels, read the clock and write log text.
 

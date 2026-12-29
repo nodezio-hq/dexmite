@@ -1,4 +1,4 @@
-/* Dexmite - a tiny Android app runner, written from scratch.
+/* Dexmite, a tiny Android app runner, written from scratch.
  * One C file: APK (zip+inflate) reader, DEX loader, Dalvik interpreter,
  * mark-sweep GC, native methods, software renderer, Win32 window. */
 #include <stdio.h>
@@ -71,7 +71,7 @@ static void *xalloc(size_t n) {
   return p;
 }
 
-/* ---------- inflate + zip ---------- */
+/* Inflate and zip. */
 typedef struct {
   const u8 *in;
   u32 n, pos, bit;
@@ -241,7 +241,7 @@ static u8 *unzip(const u8 *z, u32 n, const char *name, u32 *out) {
   return 0;
 }
 
-/* ---------- VM structures ---------- */
+/* VM structures. */
 typedef struct Class Class;
 typedef struct Dex Dex;
 typedef struct Method Method;
@@ -338,7 +338,7 @@ static const char *intern(const char *s) {
   return tab[h & (cap - 1)] = c;
 }
 
-/* ---------- heap ---------- */
+/* Heap. */
 static Obj **tab;
 static u32 ntab = 1, captab, freeh;
 static size_t used, limit = 1 << 20, live;
@@ -426,7 +426,7 @@ static void safepoint(void) {
   if (used > limit) gc();
 }
 
-/* ---------- dex loading ---------- */
+/* DEX loading. */
 static u32 uleb(const u8 **p) {
   u32 r = 0;
   int s = 0;
@@ -717,7 +717,7 @@ static Method *dispatch(Class *c, Method *m) {
   return cache[h].v = r;
 }
 
-/* ---------- strings, exceptions ---------- */
+/* Strings and exceptions. */
 #define CHARS(s) ((u16 *)O(O(s)->d[0])->d)
 #define SLEN(s) (O(O(s)->d[0])->len)
 static Ref newstr(const char *s) { /* (modified) UTF-8 -> String */
@@ -845,7 +845,7 @@ static Method *rmethod(Dex *d, u32 i) {
   return d->mc[i] = m;
 }
 
-/* ---------- interpreter ---------- */
+/* Interpreter. */
 static s64 GW(const u32 *r) {
   s64 v;
   memcpy(&v, r, 8);
@@ -1573,7 +1573,7 @@ static void callstatic(const char *cls, const char *n, const char *s, int na, u3
   check();
 }
 
-/* ---------- screen ---------- */
+/* Screen. */
 #define SCRW 360
 #define SCRH 640
 static u32 *fb;
@@ -1614,7 +1614,7 @@ static void glyph(int ch, int x, int y, int s, u32 c) {
       if (font8x8_basic[ch][j / s] >> (i / s) & 1) px(x + i, y + j, c, 255);
 }
 
-/* ---------- native methods ---------- */
+/* Native methods. */
 static u64 nanos(void) {
 #ifdef _WIN32
   LARGE_INTEGER f, c;
@@ -1816,8 +1816,9 @@ static void n_bits1(u32 *a) { ret = a[0]; }
 M1(sin, sin)
 M1(cos, cos)
 M1(tan, tan)
-M1(asin, asin) M1(acos, acos) M1(atan, atan) M1(sqrt, sqrt) M1(exp, exp) M1(log, log) M1(log10, log10)
-    M1(floor, floor) M1(ceil, ceil) static void n_pow(u32 *a) {
+M1(asin, asin)
+M1(acos, acos) M1(atan, atan) M1(sqrt, sqrt) M1(exp, exp) M1(log, log) M1(log10, log10) M1(floor, floor)
+    M1(ceil, ceil) static void n_pow(u32 *a) {
   retd(pow(GD(a), GD(a + 2)));
 }
 static void n_atan2(u32 *a) { retd(atan2(GD(a), GD(a + 2))); }
@@ -1873,9 +1874,9 @@ static const struct {
     MT(pow),
     MT(floor),
     MT(ceil),
-    {"dexmite/Host", "rect", n_rect},
-    {"dexmite/Host", "text", n_text},
-    {"dexmite/Host", "clip", n_clip},
+    {"dexmite/Screen", "rect", n_rect},
+    {"dexmite/Screen", "text", n_text},
+    {"dexmite/Screen", "clip", n_clip},
 };
 static Native findnative(const char *c, const char *n) {
   size_t l = strlen(c) - 2;
@@ -1885,7 +1886,7 @@ static Native findnative(const char *c, const char *n) {
   return 0;
 }
 
-/* ---------- app lifecycle ---------- */
+/* App lifecycle. */
 static Dex *app;
 static void vmstart(void) {
   stk = sp = xalloc(STACK * 4);

@@ -10,7 +10,7 @@ JS(now) double js_now(int clock);
 JS(fmtexp) int js_fmtexp(double v, int prec, char *out);
 JS(strtod) double js_strtod(const char *s, int n, int *used);
 
-/* ---------- memory: power-of-two size classes ---------- */
+/* Memory in power-of-two size classes. */
 extern u8 __heap_base;
 static u32 brk_;
 static void *bins[32];
@@ -60,8 +60,8 @@ void *realloc(void *q, size_t n) {
   return p;
 }
 
-/* ---------- strings ---------- */
-void *(memcpy)(void *d, const void *s, size_t n) { return __builtin_memcpy(d, s, n); } /* memory.copy */
+/* Strings. */
+void *(memcpy)(void *d, const void *s, size_t n) { return __builtin_memcpy(d, s, n); }
 void *memmove(void *d, const void *s, size_t n) { return __builtin_memmove(d, s, n); }
 void *(memset)(void *d, int c, size_t n) { return __builtin_memset(d, c, n); }
 int memcmp(const void *a, const void *b, size_t n) {
@@ -116,7 +116,7 @@ double strtod(const char *s, char **e) {
 }
 float strtof(const char *s, char **e) { return (float)strtod(s, e); }
 
-/* ---------- printf: %s %d %u %x %c, widths, zero padding, %.Ns, %.*e ---------- */
+/* printf with %s %d %u %x %c, widths, zero padding, %.Ns and %.*e. */
 static int vfmt(char *o, size_t cap, const char *f, va_list ap) {
   size_t k = 0;
 #define PUT(ch)                                                                                              \
@@ -198,7 +198,7 @@ int fprintf(FILE *h, const char *f, ...) {
   return fputs(b, h);
 }
 
-/* ---------- files: the page hands over one APK in memory ---------- */
+/* Files. The page hands over one APK in memory. */
 FILE libc_files[3] = {{0, 0}, {1, 0}, {2, 0}};
 static u8 *apk;
 static long apklen;
@@ -251,7 +251,7 @@ int clock_gettime(int c, struct timespec *t) {
   return 0;
 }
 
-/* ---------- exports ---------- */
+/* Exports. */
 #define EXPORT(n) __attribute__((export_name(#n)))
 EXPORT(reserve) u8 *web_reserve(int n) {
   apk = xalloc(n);

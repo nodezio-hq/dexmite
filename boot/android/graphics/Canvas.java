@@ -1,10 +1,10 @@
 package android.graphics;
 public class Canvas {
   private float tx, ty;
-  private final int[] c = {0, 0, dexmite.Host.W, dexmite.Host.H};
+  private final int[] c = {0, 0, dexmite.Screen.W, dexmite.Screen.H};
   private final java.util.ArrayList<float[]> st = new java.util.ArrayList<float[]>();
-  public int getWidth() { return dexmite.Host.W; }
-  public int getHeight() { return dexmite.Host.H; }
+  public int getWidth() { return dexmite.Screen.W; }
+  public int getHeight() { return dexmite.Screen.H; }
   public int save() {
     st.add(new float[] {tx, ty, c[0], c[1], c[2], c[3]});
     return st.size();
@@ -16,7 +16,7 @@ public class Canvas {
     for (int i = 0; i < 4; i++) c[i] = (int) s[i + 2];
     apply();
   }
-  private void apply() { dexmite.Host.clip(c[0], c[1], c[2], c[3]); }
+  private void apply() { dexmite.Screen.clip(c[0], c[1], c[2], c[3]); }
   public void translate(float x, float y) {
     tx += x;
     ty += y;
@@ -29,11 +29,11 @@ public class Canvas {
     apply();
     return c[0] < c[2] && c[1] < c[3];
   }
-  public void drawColor(int col) { dexmite.Host.rect(0, 0, dexmite.Host.W, dexmite.Host.H, 0, col); }
+  public void drawColor(int col) { dexmite.Screen.rect(0, 0, dexmite.Screen.W, dexmite.Screen.H, 0, col); }
   public void drawRect(float l, float t, float r, float b, Paint p) { drawRoundRect(l, t, r, b, 0, 0, p); }
   public void drawRoundRect(float l, float t, float r, float b, float rx, float ry, Paint p) {
     int x = Math.round(l + tx), y = Math.round(t + ty);
-    dexmite.Host.rect(x, y, Math.round(r + tx) - x, Math.round(b + ty) - y, rx, p.getColor());
+    dexmite.Screen.rect(x, y, Math.round(r + tx) - x, Math.round(b + ty) - y, rx, p.getColor());
   }
   public void drawCircle(float x, float y, float r, Paint p) {
     drawRoundRect(x - r, y - r, x + r, y + r, r, r, p);
@@ -42,6 +42,7 @@ public class Canvas {
     float w = p.getTextAlign() == Paint.Align.LEFT ? 0 : p.measureText(s);
     if (p.getTextAlign() == Paint.Align.CENTER)
       w /= 2;
-    dexmite.Host.text(s, Math.round(x + tx - w), Math.round(y + ty) - 7 * p.scale(), p.scale(), p.getColor());
+    dexmite.Screen.text(
+        s, Math.round(x + tx - w), Math.round(y + ty) - 7 * p.scale(), p.scale(), p.getColor());
   }
 }

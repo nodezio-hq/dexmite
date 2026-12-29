@@ -15,6 +15,8 @@ public class View {
     public static int getSize(int s) { return s & ~(3 << 30); }
     public static int makeMeasureSpec(int size, int mode) { return Math.max(size, 0) | mode; }
   }
+  /** The view that took the current touch and gets the rest of it. */
+  public static View touched;
   final Context ctx;
   int l, t, w, h, mw, mh, vis, id, bg;
   float radius;
@@ -74,9 +76,9 @@ public class View {
     click.onClick(this);
     return true;
   }
-  public void invalidate() { dexmite.Host.dirty = true; }
+  public void invalidate() { dexmite.Screen.dirty = true; }
   public void postInvalidate() { invalidate(); }
-  public void requestLayout() { dexmite.Host.relayout = true; }
+  public void requestLayout() { dexmite.Screen.relayout = true; }
   public boolean post(Runnable r) { return new android.os.Handler().post(r); }
   public boolean postDelayed(Runnable r, long ms) { return new android.os.Handler().postDelayed(r, ms); }
   public int getWidth() { return w; }
@@ -138,7 +140,7 @@ public class View {
     if (!enabled)
       return clickable;
     if (event(new MotionEvent(0, x, y))) {
-      dexmite.Host.capture(this);
+      touched = this;
       return true;
     }
     return false;

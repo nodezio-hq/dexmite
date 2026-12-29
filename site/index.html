@@ -15,57 +15,7 @@
 <link rel="canonical" href="https://dexmite.nodezio.com/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="dexmite.woff" as="font" type="font/woff" crossorigin>
-<style>
-@font-face{font-family:Dexmite;src:url(dexmite.woff) format("woff");font-display:swap}
-:root{color-scheme:light;--g:#3ddc84;--ink:#101418;--red:#ff5a4f;--blue:#3fa7ff;--shade:#1a8f50;--mute:#b9c4cd}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--g);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
-h1,h2,.px{font-family:Dexmite,ui-monospace,monospace;font-weight:400;line-height:1.25;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,4.1vw,56px)}
-h2{font-size:clamp(24px,2.7vw,36px)}
-h3{font-size:19px;margin:0 0 4px}
-p{margin:0;max-width:60ch}a{color:inherit;text-underline-offset:3px}
-.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}.in{max-width:1200px;margin:auto}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.dark :focus-visible{outline-color:var(--g)}
-nav{display:flex;align-items:center;gap:8px 24px;padding:14px max(5vw,16px)}
-nav>div{display:flex;align-items:center;gap:24px;width:100%;max-width:1200px;margin:auto}
-nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:10px}nav a:hover{text-decoration:underline}
-nav .px{font-size:18px;margin-right:auto}nav svg{width:34px}
-.hero{padding:8px max(5vw,16px) 64px}
-.hero .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,96px);align-items:center}
-.lead{font-size:clamp(18px,1.6vw,21px);margin:24px 0 28px;max-width:34em}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
-.btn:hover{background:color-mix(in srgb,var(--ink),#fff 12%)}.btn.alt{background:none;color:var(--ink)}.btn.alt:hover{background:color-mix(in srgb,var(--ink),transparent 90%)}
-.row{display:flex;flex-wrap:wrap;gap:12px}.small{font-size:15px;margin-top:16px}
-.stage{display:grid;justify-items:center;gap:14px;--h:max(420px,min(640px,calc(100svh - 236px)))}
-.phone{position:relative;margin-bottom:26px;background:color-mix(in srgb,var(--ink),#fff 8%);padding:12px;border-radius:34px;box-shadow:0 0 0 2px #101418,18px 22px 0 var(--shade)}
-canvas{display:block;height:var(--h);aspect-ratio:9/16;border-radius:22px;background:#101418;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
-.over .phone{box-shadow:0 0 0 6px #fff,18px 22px 0 var(--shade)}
-.msg{position:absolute;inset:12px;border-radius:22px;background:#101418;color:#fff;display:grid;place-content:center;padding:24px;text-align:center;gap:12px;overflow-wrap:anywhere}.msg[hidden]{display:none}
-.apps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.apps button,.apps label{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center}
-.apps button:hover,.apps label:hover{background:color-mix(in srgb,var(--ink),transparent 90%)}.apps [aria-pressed=true]{background:var(--ink)!important;color:#fff}
-.apps input{position:absolute;opacity:0;width:1px;height:1px}.apps label:focus-within{outline:3px solid var(--ink);outline-offset:3px}
-#stat{font-size:15px;min-height:1.55em;font-variant-numeric:tabular-nums;text-align:center}
-.dark{background:var(--ink);color:#fff}.dark p{color:var(--mute)}.white{background:#fff}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px);align-items:center}
-.two p+p{margin-top:16px}h2+p{margin-top:20px}
-.floppy{width:100%;max-width:480px;justify-self:center;display:block}
-.bar{display:flex;margin:28px 0 0;color:var(--ink);font-weight:600;border-radius:12px;overflow:hidden}.bar div{padding:14px 16px;line-height:1.3}.bar span{display:block;font-weight:400;font-size:15px}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:44px 0 0;padding:0;list-style:none;gap:0}
-.steps li{padding:0 24px 0 0}.steps svg{display:block;width:100%;height:120px;margin-bottom:20px}
-pre{margin:0;background:var(--ink);color:#fff;border-radius:12px;padding:22px;overflow-x:auto;font:15px/1.6 ui-monospace,Consolas,monospace;tab-size:2}
-pre b{color:var(--g);font-weight:400}pre i{color:var(--mute);font-style:normal}
-.lists ul{list-style:none;margin:20px 0 0;padding:0}.lists li{padding:11px 0 11px 34px;border-top:2px solid color-mix(in srgb,var(--ink),transparent 86%);position:relative}
-.lists li::before{content:"";position:absolute;left:4px;top:18px;width:14px;height:14px;border-radius:4px;background:var(--shade)}.lists .no li::before{background:none;box-shadow:inset 0 0 0 3px var(--red)}
-.lists h2{font-size:clamp(20px,2vw,26px)}.two.top{align-items:start}
-.note{margin-top:40px;background:var(--red);padding:18px 22px;border-radius:12px;max-width:none}
-footer{padding:28px max(5vw,16px);background:var(--ink);color:var(--mute);border-top:2px solid color-mix(in srgb,var(--ink),#fff 12%)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px}footer span{margin-right:auto}footer a{display:inline-flex;align-items:center;min-height:44px}
-@media(max-width:860px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.hero{padding-bottom:56px}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 0}.stage{--h:min(600px,calc((100vw - 74px)*16/9))}}
-@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:0}nav a.hide{display:none}.btn{width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <nav><div>
@@ -76,12 +26,12 @@ footer{padding:28px max(5vw,16px);background:var(--ink);color:var(--mute);border
 <header class="hero" id="top"><div class="in">
   <div>
     <h1>Run small Android apps in 112 KB.</h1>
-    <p class="lead">Dexmite is an Android app runner written from scratch in one C file. The phone on this page is Dexmite itself, running a real APK in your browser.</p>
+    <p class="lead">Dexmite is an Android app runner written from scratch in one C file. The phone on this page is Dexmite, running an APK in your browser.</p>
     <div class="row"><a class="btn" href="https://github.com/nodezio-hq/dexmite/releases/latest">Download for Windows</a><a class="btn alt" href="https://github.com/nodezio-hq/dexmite">Read the source</a></div>
     <p class="small">Experimental. It runs small apps today, not apps from the Play Store.</p>
   </div>
   <div class="stage" id="stage">
-    <div class="phone"><canvas id="screen" width="360" height="640" role="img" aria-label="A running Android app. Tap or drag to play."></canvas><div class="msg" id="msg" role="status">Starting…</div></div>
+    <div class="phone"><canvas id="screen" width="360" height="640" role="application" tabindex="0" aria-label="A running Android app. Tap or drag to play. With a keyboard, move the pointer with the arrow keys and press Space to tap."></canvas><div id="pointer" hidden></div><div class="msg" id="msg" role="status">Starting…</div></div>
     <div class="apps" role="group" aria-label="Choose an app">
       <button type="button" data-app="bricks">Bricks</button><button type="button" data-app="snake">Snake</button><button type="button" data-app="counter">Counter</button><label>Open APK<input type="file" id="file" accept=".apk,.dex"></label>
     </div>
@@ -95,25 +45,25 @@ footer{padding:28px max(5vw,16px);background:var(--ink);color:var(--mute);border
     <path d="M6 20h340l36 36v340H6z" fill="#3fa7ff"/><path d="M6 20h340l36 36v14l-36-36H6z" fill="#fff"/>
     <path d="M86 20h210v112H86z" fill="#b9c4cd"/><path d="M86 118h210v14H86z" fill="#101418"/><path d="M232 34h38v76h-38z" fill="#101418"/>
     <path d="M40 168h308v228H40z" fill="#fff"/><path d="M40 168h308v30H40z" fill="#ff5a4f"/>
-    <text x="54" y="189" font-family="Dexmite,monospace" font-size="14" fill="#fff">1.44 MB floppy</text>
+    <text x="54" y="189" font-family="Dexmite,monospace" font-size="14" fill="#101418">1.44 MB floppy</text>
     <g id="copies"></g>
   </svg>
   <div>
     <h2>Twelve copies fit on a floppy disk.</h2>
-    <p>The Windows program is 114,688 bytes, and that is all of it. There is nothing to install, and no Android system image to download.</p>
+    <p>The Windows program is 114,688 bytes. It has no installer and needs no Android system image.</p>
     <p>More than half is the Android framework, written fresh in Java and stored inside the program. The rest is the engine and the Windows code around it.</p>
     <div class="bar"><div style="width:56.1%;background:#3ddc84">63 KB<span>Framework</span></div><div style="width:43.9%;background:#fff">49 KB<span>Engine and window</span></div></div>
   </div>
 </div></section>
 
 <section class="band white" id="how"><div class="in">
-  <h2>No emulated phone. Just the app.</h2>
-  <p>A normal Android emulator starts a whole device, kernel included. Dexmite reads the app and runs its code directly.</p>
+  <h2>It runs the app directly.</h2>
+  <p>The Android Studio emulator starts a whole phone, kernel included. Dexmite opens the APK and runs the code inside it.</p>
   <ol class="steps" id="steps">
     <li><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M0 60h240" stroke="#101418" stroke-width="4"/><path d="M62 14h72l24 24v74H62z" fill="#101418"/><path d="M134 14l24 24h-24z" fill="#3ddc84"/><path d="M84 44h10v10H84zm10 10h10v10H94zM84 64h10v10H84zm10 10h10v10H94zM84 84h10v10H84z" fill="#fff"/></svg><h3>Open the APK</h3><p>An APK is a zip file. A small built-in unzipper pulls out the code.</p></li>
     <li><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M0 60h240" stroke="#101418" stroke-width="4"/><g fill="#101418"><rect x="52" y="12" width="130" height="28" rx="6"/><rect x="52" y="46" width="130" height="28" rx="6"/><rect x="52" y="80" width="130" height="28" rx="6"/></g><g fill="#3ddc84"><rect x="62" y="21" width="60" height="10"/><rect x="62" y="55" width="92" height="10"/><rect x="62" y="89" width="42" height="10"/></g></svg><h3>Load the classes</h3><p>It finds the first activity and links it to Dexmite’s own framework.</p></li>
     <li><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M0 60h240" stroke="#101418" stroke-width="4"/><circle cx="117" cy="60" r="50" fill="#101418"/><path d="M117 26a34 34 0 1 1-34 34" fill="none" stroke="#3ddc84" stroke-width="10"/><path d="M66 62h34L83 40z" fill="#3ddc84"/></svg><h3>Run the bytecode</h3><p>An interpreter runs one instruction at a time. A garbage collector cleans up.</p></li>
-    <li><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M0 60h90" stroke="#101418" stroke-width="4"/><rect x="82" y="4" width="70" height="112" rx="12" fill="#101418"/><g fill="#3ddc84"><rect x="92" y="18" width="22" height="10"/><rect x="118" y="18" width="22" height="10"/><rect x="92" y="32" width="22" height="10"/></g><circle cx="124" cy="66" r="6" fill="#fff"/><rect x="100" y="94" width="30" height="7" rx="3" fill="#ff5a4f"/></svg><h3>Draw the screen</h3><p>Boxes, circles and text are painted straight to pixels. No graphics card needed.</p></li>
+    <li><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M0 60h90" stroke="#101418" stroke-width="4"/><rect x="82" y="4" width="70" height="112" rx="12" fill="#101418"/><g fill="#3ddc84"><rect x="92" y="18" width="22" height="10"/><rect x="118" y="18" width="22" height="10"/><rect x="92" y="32" width="22" height="10"/></g><circle cx="124" cy="66" r="6" fill="#fff"/><rect x="100" y="94" width="30" height="7" rx="3" fill="#ff5a4f"/></svg><h3>Draw the screen</h3><p>Boxes, circles and text are painted straight to pixels, without a graphics card.</p></li>
   </ol>
 </div></section>
 
@@ -154,58 +104,6 @@ footer{padding:28px max(5vw,16px);background:var(--ink);color:var(--mute);border
 
 <script src="dexmite.js"></script>
 <script src="demos.js"></script>
-<script>
-{
-const $ = id => document.getElementById(id), cv = $('screen'), ctx = cv.getContext('2d'), img = ctx.createImageData(360, 640);
-const bytes = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' did not load'); return r.arrayBuffer(); });
-const wasm = bytes('dexmite.wasm'), kb = n => (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB';
-let app, turn = 0, visible = true, shown = 0, size = 0;
-wasm.catch(() => {});
-
-function fail(e) { app = null; $('msg').hidden = false; $('msg').textContent = 'This app stopped: ' + String(e.message || e).replace(/^dexmite: /, '').slice(0, 300); $('stat').textContent = ''; }
-async function open(source, name) {
-  const mine = ++turn; app = null;
-  for (const b of document.querySelectorAll('[data-app]')) b.setAttribute('aria-pressed', b.dataset.app === name);
-  try {
-    const apk = await source, next = await Dexmite.boot(await wasm, apk);
-    if (mine !== turn) return;
-    if (!next.ui) throw new Error('it has no screen to show');
-    size = apk.byteLength; shown = 0; app = next; app.draw(ctx, img); $('msg').hidden = true;
-  } catch (e) { if (mine === turn) fail(e); }
-}
-const demo = n => open(Uint8Array.from(atob(DEMOS[n]), c => c.charCodeAt(0)).buffer, n);
-function frame(now) {
-  requestAnimationFrame(frame);
-  if (!app || !visible) return;
-  try { if (app.tick()) app.draw(ctx, img); } catch (e) { return fail(e); }
-  if (now - shown > 500) { shown = now; $('stat').textContent = `App ${kb(size)}, using ${kb(app.heap())} of app memory`; }
-}
-function touch(act, e) {
-  if (!app) return;
-  const r = cv.getBoundingClientRect();
-  try { app.touch(act, Math.floor((e.clientX - r.left) * 360 / r.width), Math.floor((e.clientY - r.top) * 640 / r.height)); if (app.tick()) app.draw(ctx, img); } catch (x) { fail(x); }
-}
-let finger = null;
-cv.addEventListener('pointerdown', e => { if (finger !== null || e.button) return; finger = e.pointerId; cv.setPointerCapture(finger); touch(0, e); });
-cv.addEventListener('pointermove', e => { if (e.pointerId === finger) touch(2, e); });
-for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, e => { if (e.pointerId === finger) { finger = null; touch(1, e); } });
-
-for (const b of document.querySelectorAll('[data-app]')) b.addEventListener('click', () => demo(b.dataset.app));
-$('try').addEventListener('click', () => demo('counter'));
-$('file').addEventListener('change', e => { const f = e.target.files[0]; if (f) open(f.arrayBuffer(), ''); e.target.value = ''; });
-const stage = $('stage'); let depth = 0;
-addEventListener('dragover', e => e.preventDefault());
-addEventListener('dragenter', () => { depth++; stage.classList.add('over'); });
-addEventListener('dragleave', () => { if (--depth <= 0) { depth = 0; stage.classList.remove('over'); } });
-addEventListener('drop', e => { e.preventDefault(); depth = 0; stage.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f) open(f.arrayBuffer(), ''); });
-const seen = new IntersectionObserver(l => { visible = l[l.length - 1].isIntersecting; }); seen.observe(cv);
-
-/* 1,474,560 bytes on the disk / 114,688 = 12.9 copies. */
-$('copies').innerHTML = Array.from({ length: 12 }, (_, i) => { const x = 50 + i % 4 * 74, y = 206 + (i >> 2) * 62;
-  return `<rect x="${x}" y="${y}" width="66" height="54" rx="8" fill="#101418"/><rect x="${x + 18}" y="${y + 8}" width="30" height="24" rx="7" fill="#3ddc84"/><circle cx="${x + 27}" cy="${y + 18}" r="2.5" fill="#101418"/><circle cx="${x + 39}" cy="${y + 18}" r="2.5" fill="#101418"/><text x="${x + 33}" y="${y + 46}" text-anchor="middle" font-family="Dexmite,monospace" font-size="8" fill="#fff">112 KB</text>`; }).join('');
-demo(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'counter' : 'bricks');
-requestAnimationFrame(frame);
-}
-</script>
+<script src="page.js"></script>
 </body>
 </html>

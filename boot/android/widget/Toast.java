@@ -16,12 +16,12 @@ public class Toast {
   public void show() {
     cur = s;
     final int me = ++gen;
-    dexmite.Host.dirty = true;
+    dexmite.Screen.dirty = true;
     new android.os.Handler().postDelayed(new Runnable() {
       public void run() {
         if (me == gen) {
           cur = null;
-          dexmite.Host.dirty = true;
+          dexmite.Screen.dirty = true;
         }
       }
     }, len == 0 ? 2000 : 3500);

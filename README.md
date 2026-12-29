@@ -2,7 +2,7 @@
 
 [![build](https://github.com/nodezio-hq/dexmite/actions/workflows/build.yml/badge.svg)](https://github.com/nodezio-hq/dexmite/actions/workflows/build.yml)
 
-**Run small Android apps in 196 KB.** An Android app runner written from scratch: one C file, plus a small Android framework in Java.
+**Run small Android apps in 112 KB.** An Android app runner written from scratch: one C file, plus a small Android framework in Java.
 
 [Play it in your browser](https://dexmite.nodezio.com) · [Download for Windows](https://github.com/nodezio-hq/dexmite/releases/latest) · [Bahasa Indonesia](README.id.md)
 
@@ -12,15 +12,15 @@ Dexmite does not emulate a phone. It opens the APK, runs the app's bytecode in i
 
 | | Size |
 |---|---|
-| Windows program, nothing to install | 196 KB |
-| WebAssembly build | 97 KB (43 KB gzipped) |
+| Windows program, nothing to install | 112 KB |
+| WebAssembly build | 98 KB (43 KB gzipped) |
 | Engine | one C file, about 2,100 lines |
 
 > **Experimental.** It runs small apps, not apps from the Play Store. There is no sandbox on Windows and bytecode is not verified, so only open APKs you trust.
 
 ## Run it
 
-Download the zip, open `dexmite.exe`, and drag an APK onto the window. Or from a terminal:
+Download the zip, open `dexmite.exe`, and drag an APK onto the window. It needs 64-bit Windows 10 or later. Or from a terminal:
 
 ```
 dexmite.exe bricks.apk
@@ -49,7 +49,7 @@ On Ubuntu or WSL:
 ```sh
 sudo apt install gcc make zip python3 openjdk-21-jdk-headless dalvik-exchange gcc-mingw-w64-x86-64 clang lld nodejs
 make            # Linux build and the demo APKs
-make windows    # build/dexmite.exe
+make windows    # build/dexmite.exe (the release is built on Windows and is smaller)
 make web        # build/dexmite.wasm
 make test       # compare with a real JVM and check the screens (Java 19 to 21)
 ```

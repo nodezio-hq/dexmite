@@ -2,7 +2,7 @@
 
 [English](README.md) · [Mainkan di browser](https://dexmite.nodezio.com) · [Download untuk Windows](https://github.com/nodezio-hq/dexmite/releases/latest)
 
-**Menjalankan aplikasi Android kecil dalam 196 KB.** Ditulis dari nol: satu file C, ditambah framework Android mini dalam Java.
+**Menjalankan aplikasi Android kecil dalam 112 KB.** Ditulis dari nol: satu file C, ditambah framework Android mini dalam Java.
 
 ![Dexmite menjalankan demo Bricks](docs/cover.png)
 
@@ -12,7 +12,7 @@ Dexmite tidak meniru satu HP utuh. Ia membuka APK, menjalankan bytecode-nya send
 
 ## Cara pakai
 
-Ekstrak zip-nya, buka `dexmite.exe`, lalu drag APK ke jendelanya. Lewat terminal juga bisa:
+Ekstrak zip-nya, buka `dexmite.exe`, lalu drag APK ke jendelanya. Butuh Windows 10 ke atas, 64-bit. Lewat terminal juga bisa:
 
 ```
 dexmite.exe bricks.apk

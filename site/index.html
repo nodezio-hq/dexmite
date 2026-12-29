@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dexmite</title>
-<meta name="description" content="A tiny Android app runner written from scratch: one C file, 196 KB on Windows, 97 KB in your browser. Play a real APK on the page.">
+<meta name="description" content="A tiny Android app runner written from scratch: one C file, 112 KB on Windows, 98 KB in your browser. Play a real APK on the page.">
 <meta name="theme-color" content="#3ddc84">
-<meta property="og:title" content="Dexmite: run small Android apps in 196 KB">
+<meta property="og:title" content="Dexmite: run small Android apps in 112 KB">
 <meta property="og:description" content="A tiny Android app runner written from scratch. Play a real APK right on the page.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dexmite.nodezio.com/">
@@ -75,7 +75,7 @@ footer{padding:28px max(5vw,16px);background:var(--ink);color:var(--mute);border
 
 <header class="hero" id="top"><div class="in">
   <div>
-    <h1>Run small Android apps in 196 KB.</h1>
+    <h1>Run small Android apps in 112 KB.</h1>
     <p class="lead">Dexmite is an Android app runner written from scratch in one C file. The phone on this page is Dexmite itself, running a real APK in your browser.</p>
     <div class="row"><a class="btn" href="https://github.com/nodezio-hq/dexmite/releases/latest">Download for Windows</a><a class="btn alt" href="https://github.com/nodezio-hq/dexmite">Read the source</a></div>
     <p class="small">Experimental. It runs small apps today, not apps from the Play Store.</p>
@@ -91,7 +91,7 @@ footer{padding:28px max(5vw,16px);background:var(--ink);color:var(--mute);border
 
 <main>
 <section class="band dark"><div class="in two">
-  <svg class="floppy" viewBox="0 0 400 420" role="img" aria-label="A 1.44 MB floppy disk holding seven copies of Dexmite">
+  <svg class="floppy" viewBox="0 0 400 420" role="img" aria-label="A 1.44 MB floppy disk holding twelve copies of Dexmite">
     <path d="M6 20h340l36 36v340H6z" fill="#3fa7ff"/><path d="M6 20h340l36 36v14l-36-36H6z" fill="#fff"/>
     <path d="M86 20h210v112H86z" fill="#b9c4cd"/><path d="M86 118h210v14H86z" fill="#101418"/><path d="M232 34h38v76h-38z" fill="#101418"/>
     <path d="M40 168h308v228H40z" fill="#fff"/><path d="M40 168h308v30H40z" fill="#ff5a4f"/>
@@ -99,10 +99,10 @@ footer{padding:28px max(5vw,16px);background:var(--ink);color:var(--mute);border
     <g id="copies"></g>
   </svg>
   <div>
-    <h2>Seven copies fit on a floppy disk.</h2>
-    <p>The Windows program is 200,192 bytes, and that is all of it. There is nothing to install, and no Android system image to download.</p>
-    <p>A third is the Android framework, written fresh in Java and stored inside the program. The rest is the engine and the Windows code around it.</p>
-    <div class="bar"><div style="width:32.2%;background:#3ddc84">63 KB<span>Framework</span></div><div style="width:67.8%;background:#fff">133 KB<span>Engine, window, C runtime</span></div></div>
+    <h2>Twelve copies fit on a floppy disk.</h2>
+    <p>The Windows program is 114,688 bytes, and that is all of it. There is nothing to install, and no Android system image to download.</p>
+    <p>More than half is the Android framework, written fresh in Java and stored inside the program. The rest is the engine and the Windows code around it.</p>
+    <div class="bar"><div style="width:56.1%;background:#3ddc84">63 KB<span>Framework</span></div><div style="width:43.9%;background:#fff">49 KB<span>Engine and window</span></div></div>
   </div>
 </div></section>
 
@@ -146,7 +146,7 @@ footer{padding:28px max(5vw,16px);background:var(--ink);color:var(--mute);border
 </div></section>
 
 <section class="band"><div class="in two">
-  <div><h2>Try it on your PC.</h2><p>Unzip it, open <code>dexmite.exe</code>, then drag an APK onto the window. Three demo apps are included.</p><p>Needs 64-bit Windows.</p></div>
+  <div><h2>Try it on your PC.</h2><p>Unzip it, open <code>dexmite.exe</code>, then drag an APK onto the window. Three demo apps are included.</p><p>Needs 64-bit Windows 10 or later.</p></div>
   <div class="row"><a class="btn" href="https://github.com/nodezio-hq/dexmite/releases/latest">Download for Windows</a><a class="btn alt" href="https://github.com/nodezio-hq/dexmite">Read the source</a></div>
 </div></section>
 </main>
@@ -200,10 +200,9 @@ addEventListener('dragleave', () => { if (--depth <= 0) { depth = 0; stage.class
 addEventListener('drop', e => { e.preventDefault(); depth = 0; stage.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f) open(f.arrayBuffer(), ''); });
 const seen = new IntersectionObserver(l => { visible = l[l.length - 1].isIntersecting; }); seen.observe(cv);
 
-/* Seven whole copies; the last strip is the space left over. */
-$('copies').innerHTML = Array.from({ length: 8 }, (_, i) => { const x = 54 + i % 4 * 72, y = 212 + (i >> 2) * 90;
-  return i < 7 ? `<rect x="${x}" y="${y}" width="64" height="78" rx="8" fill="#101418"/><rect x="${x + 14}" y="${y + 14}" width="36" height="29" rx="9" fill="#3ddc84"/><circle cx="${x + 24.5}" cy="${y + 26}" r="3" fill="#101418"/><circle cx="${x + 39.5}" cy="${y + 26}" r="3" fill="#101418"/><text x="${x + 32}" y="${y + 63}" text-anchor="middle" font-family="Dexmite,monospace" font-size="8" fill="#fff">196 KB</text>`
-    : `<rect x="${x + 1}" y="${y + 1}" width="62" height="76" rx="8" fill="none" stroke="#101418" stroke-width="2" stroke-dasharray="5 5"/><text x="${x + 32}" y="${y + 43}" text-anchor="middle" font-family="Dexmite,monospace" font-size="8" fill="#101418">spare</text>`; }).join('');
+/* 1,474,560 bytes on the disk / 114,688 = 12.9 copies. */
+$('copies').innerHTML = Array.from({ length: 12 }, (_, i) => { const x = 50 + i % 4 * 74, y = 206 + (i >> 2) * 62;
+  return `<rect x="${x}" y="${y}" width="66" height="54" rx="8" fill="#101418"/><rect x="${x + 18}" y="${y + 8}" width="30" height="24" rx="7" fill="#3ddc84"/><circle cx="${x + 27}" cy="${y + 18}" r="2.5" fill="#101418"/><circle cx="${x + 39}" cy="${y + 18}" r="2.5" fill="#101418"/><text x="${x + 33}" y="${y + 46}" text-anchor="middle" font-family="Dexmite,monospace" font-size="8" fill="#fff">112 KB</text>`; }).join('');
 demo(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'counter' : 'bricks');
 requestAnimationFrame(frame);
 }
